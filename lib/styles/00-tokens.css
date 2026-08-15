@@ -1,0 +1,124 @@
+/*
+ * Design tokens.
+ *
+ * The aesthetic is a shipping manifest: warm paper, hairline rules, a serif for
+ * language and a monospace for anything a machine produced — SKUs, HS codes,
+ * tonnages, coordinates. Light theme throughout, because that is what a
+ * document looks like.
+ *
+ * Every file under lib/, routes/ and islands/ ending in .css is bundled into
+ * one hashed stylesheet by the build. Numeric prefixes on the filenames fix the
+ * cascade order, because the bundler sorts by path.
+ *
+ * Note: the framework's default Content-Security-Policy has no 'unsafe-inline'
+ * for styles, so inline style attributes do not apply. Everything here is
+ * class- or attribute-driven, and per-division accents come from the
+ * [data-division] blocks at the bottom of this file.
+ */
+
+:root {
+  /* Paper and ink -------------------------------------------------------- */
+  --paper: #f7f3ea;
+  --paper-raised: #fffdf7;
+  --paper-sunk: #efe9db;
+  --ink: #191510;
+  --ink-body: #3a332a;
+  --ink-soft: #6b6153;
+  --ink-faint: #938876;
+
+  /* Rules. The hairline is the single most repeated element in the design. */
+  --rule: #ddd3bf;
+  --rule-strong: #bfb298;
+  --rule-ink: #191510;
+
+  /* Accents. Marine for structure, rust for emphasis — never both at once. */
+  --marine: #0d4f47;
+  --marine-deep: #073630;
+  --marine-wash: #e2ece9;
+  --rust: #9a4418;
+  --rust-wash: #f5e6dc;
+
+  /* Semantic ------------------------------------------------------------- */
+  --accent: var(--marine);
+  --accent-wash: var(--marine-wash);
+  --focus: #0d4f47;
+  --danger: #8c2f1c;
+  --ok: #2f5d34;
+
+  /* Type ----------------------------------------------------------------- */
+  /* Self-hosting a display face is the one upgrade this design would take;
+     until then the stack leads with genuinely characterful faces that ship
+     with the OS, and falls back rather than reaching for a CDN the CSP blocks. */
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "Hoefler Text",
+    Georgia, "Times New Roman", serif;
+  --font-body: var(--font-display);
+  --font-mono: "Cascadia Mono", "SF Mono", ui-monospace, Consolas, "Liberation Mono", Menlo,
+    monospace;
+
+  --step--2: clamp(0.69rem, 0.67rem + 0.1vw, 0.75rem);
+  --step--1: clamp(0.81rem, 0.78rem + 0.15vw, 0.89rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.09rem);
+  --step-1: clamp(1.2rem, 1.12rem + 0.4vw, 1.45rem);
+  --step-2: clamp(1.44rem, 1.3rem + 0.7vw, 1.94rem);
+  --step-3: clamp(1.73rem, 1.5rem + 1.15vw, 2.58rem);
+  --step-4: clamp(2.07rem, 1.7rem + 1.85vw, 3.44rem);
+  --step-5: clamp(2.49rem, 1.9rem + 2.95vw, 4.58rem);
+
+  /* Space ---------------------------------------------------------------- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.25rem;
+  --space-xl: 3.5rem;
+  --space-2xl: 5rem;
+  --space-3xl: 7.5rem;
+
+  --measure: 62ch;
+  --shell: 78rem;
+  --shell-wide: 92rem;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+
+  --radius: 2px;
+  --radius-lg: 3px;
+
+  /* Shadows are almost absent by design; paper does not float. */
+  --lift: 0 1px 0 var(--rule), 0 12px 28px -22px rgb(25 21 16 / 0.5);
+
+  --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
+  --duration: 220ms;
+}
+
+/*
+ * Per-division accent. Set on any element carrying data-division, so a card,
+ * a page header and a badge all pick up the same hue without an inline style.
+ */
+[data-division="agro-fresh-produce"] {
+  --accent: #2f6134;
+  --accent-wash: #e6eee0;
+}
+[data-division="spices-seasonings"] {
+  --accent: #9a4418;
+  --accent-wash: #f7e7d9;
+}
+[data-division="dairy-milk"] {
+  --accent: #1f4e6b;
+  --accent-wash: #e2ecf3;
+}
+[data-division="fashion-lifestyle"] {
+  --accent: #7b2f4c;
+  --accent-wash: #f6e5eb;
+}
+[data-division="jewellery"] {
+  --accent: #7a5c14;
+  --accent-wash: #f5eed6;
+}
+[data-division="home-essentials"] {
+  --accent: #8a4a20;
+  --accent-wash: #f6e8dc;
+}
+[data-division="electronics-electrical"] {
+  --accent: #3d3a76;
+  --accent-wash: #e7e6f3;
+}

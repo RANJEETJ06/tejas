@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Fashion and lifestyle plate">
+  <defs>
+    <pattern id="fashion-grid" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M25 0H0v25" fill="none" stroke="#ddd3bf" stroke-width="1"/>
+    </pattern>
+    <pattern id="weave" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 6h24M0 18h24" stroke="#7b2f4c" stroke-width="3" opacity=".55"/>
+      <path d="M6 0v24M18 0v24" stroke="#7b2f4c" stroke-width="3" opacity=".28"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#fffdf7"/>
+  <rect width="800" height="600" fill="url(#fashion-grid)" opacity=".55"/>
+
+  <!-- A pattern block: the size-set piece that gets approved before bulk. -->
+  <path d="M250 250h120l40 44v170a12 12 0 0 1-12 12H222a12 12 0 0 1-12-12V294z" fill="url(#weave)" stroke="#7b2f4c" stroke-width="2"/>
+  <path d="M250 250c0 26 22 44 50 44s50-18 50-44" fill="none" stroke="#7b2f4c" stroke-width="2"/>
+
+  <!-- Grading nest: the same block at four sizes. -->
+  <g fill="none" stroke="#7b2f4c" stroke-width="1.25" opacity=".6">
+    <rect x="470" y="270" width="200" height="190"/>
+    <rect x="484" y="284" width="172" height="162"/>
+    <rect x="498" y="298" width="144" height="134"/>
+    <rect x="512" y="312" width="116" height="106"/>
+  </g>
+  <g font-family="ui-monospace, monospace" font-size="12" fill="#7b2f4c" letter-spacing="2">
+    <text x="470" y="262">S</text><text x="504" y="262">M</text>
+    <text x="538" y="262">L</text><text x="572" y="262">XL</text>
+  </g>
+
+  <g font-family="ui-monospace, monospace" fill="#6b6153" font-size="15" letter-spacing="3">
+    <text x="96" y="120">DIVISION 04</text>
+    <text x="96" y="150" fill="#191510" font-size="28" letter-spacing="1">FASHION &amp; LIFESTYLE</text>
+    <text x="96" y="520">SAMPLED · GRADED · OEKO-TEX</text>
+  </g>
+  <path d="M96 168h608" stroke="#191510" stroke-width="2"/>
+</svg>

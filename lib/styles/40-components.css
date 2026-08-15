@@ -1,0 +1,375 @@
+/* Buttons, badges, spec tables, cards and the other repeated pieces. */
+
+/* Buttons ---------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+  padding: 0.7rem 1.35rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease), transform var(--duration) var(--ease);
+}
+
+.btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: none;
+}
+
+.btn--primary {
+  border-color: var(--marine);
+  background: var(--marine);
+  color: var(--paper-raised);
+}
+
+.btn--primary:hover {
+  border-color: var(--marine-deep);
+  background: var(--marine-deep);
+  color: #fff;
+}
+
+.btn--ghost {
+  border-color: var(--rule-strong);
+  color: var(--ink-body);
+}
+
+.btn--ghost:hover {
+  border-color: var(--ink);
+}
+
+.btn--small {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.68rem;
+}
+
+.btn--full {
+  width: 100%;
+}
+
+.btn[disabled],
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* A link that reads as a link but carries the mono voice. */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.link-arrow::after {
+  content: "\2192";
+  transition: transform var(--duration) var(--ease);
+}
+
+.link-arrow:hover::after {
+  transform: translateX(4px);
+}
+
+/* Badges ------------------------------------------------------------------ */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badge--accent {
+  border-color: color-mix(in oklab, var(--accent) 35%, transparent);
+  background: var(--accent-wash);
+  color: var(--accent);
+}
+
+.badge--ink {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3xs);
+}
+
+/* The spec table — the workhorse of every product surface. -------------- */
+
+.specs {
+  margin: 0;
+  font-size: var(--step--1);
+}
+
+.specs__row {
+  display: grid;
+  gap: var(--space-3xs) var(--space-s);
+  padding-block: 0.55rem;
+  border-top: 1px solid var(--rule);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 30rem) {
+  .specs__row {
+    grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr);
+  }
+}
+
+.specs__row:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.specs__key {
+  margin: 0;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.specs__value {
+  margin: 0;
+  color: var(--ink);
+}
+
+/* Anything a machine produced is set in mono with tabular figures. */
+.datum {
+  font-family: var(--font-mono);
+  font-size: 0.94em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+/* Cards ------------------------------------------------------------------- */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-m);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--paper-raised);
+  transition: border-color var(--duration) var(--ease), transform var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+}
+
+/* The accent bar is the only colour on a card until it is hovered. */
+.card::before {
+  content: "";
+  position: absolute;
+  inset-inline: -1px;
+  top: -1px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 340ms var(--ease);
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: var(--rule-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--lift);
+}
+
+.card:hover::before,
+.card:focus-within::before {
+  transform: scaleX(1);
+}
+
+.card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2xs);
+  margin-bottom: var(--space-2xs);
+}
+
+.card__title {
+  font-size: var(--step-1);
+}
+
+.card__title a {
+  text-decoration: none;
+}
+
+/*
+ * Stretched link: the whole card is clickable, but only the title is in the
+ * tab order — which is what a keyboard user wants and what a mouse user
+ * expects.
+ */
+.card__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.card__summary {
+  margin: var(--space-2xs) 0 var(--space-s);
+  color: var(--ink-body);
+  font-size: var(--step--1);
+}
+
+.card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin-top: auto;
+  padding-top: var(--space-s);
+  border-top: 1px solid var(--rule);
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Controls inside a card must sit above the stretched link. */
+.card__action {
+  position: relative;
+  z-index: 1;
+  margin-left: auto;
+}
+
+/* Notes and callouts ------------------------------------------------------ */
+
+.note {
+  padding: var(--space-m);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  font-size: var(--step--1);
+}
+
+.note__title {
+  margin-bottom: var(--space-2xs);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.note--warn {
+  border-left-color: var(--rust);
+  background: var(--rust-wash);
+}
+
+/* Figure list — the "what we do" bullets with a hairline between each. */
+.ticks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ticks li {
+  position: relative;
+  margin: 0;
+  padding: 0.7rem 0 0.7rem 1.6rem;
+  border-top: 1px solid var(--rule);
+  font-size: var(--step--1);
+}
+
+.ticks li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.ticks li::before {
+  content: "\2713";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+}
+
+/* Stat block -------------------------------------------------------------- */
+
+.stat {
+  padding-top: var(--space-s);
+  border-top: 2px solid var(--ink);
+}
+
+.stat__value {
+  display: block;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--step-4);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.stat__label {
+  display: block;
+  margin-top: var(--space-2xs);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.stat__note {
+  display: block;
+  margin-top: var(--space-3xs);
+  color: var(--ink-faint);
+  font-size: var(--step--1);
+}
+
+/* Empty state ------------------------------------------------------------- */
+
+.empty {
+  padding: var(--space-2xl) var(--space-m);
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.empty__title {
+  margin-bottom: var(--space-2xs);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  color: var(--ink);
+}

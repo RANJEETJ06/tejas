@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Jewellery plate">
+  <defs>
+    <pattern id="jwl-grid" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M25 0H0v25" fill="none" stroke="#ddd3bf" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#fffdf7"/>
+  <rect width="800" height="600" fill="url(#jwl-grid)" opacity=".55"/>
+
+  <!-- A round brilliant in plan: table, star facets, girdle. -->
+  <g transform="translate(280 350)" stroke="#7a5c14" fill="none" stroke-width="2">
+    <circle r="140" opacity=".5"/>
+    <circle r="118"/>
+    <path d="M-60-60h120v120h-120z" transform="rotate(45)"/>
+    <path d="M-118 0h236M0-118v236M-83-83 83 83M-83 83 83-83" opacity=".7"/>
+    <path d="M0-118 60-60 118 0 60 60 0 118-60 60-118 0-60-60z" opacity=".85"/>
+  </g>
+  <g transform="translate(280 350)" fill="#7a5c14" opacity=".14">
+    <path d="M0-118 60-60 0 0-60-60z"/>
+    <path d="M118 0 60 60 0 0 60-60z"/>
+  </g>
+
+  <!-- Assay stamp: what a hallmark actually records. -->
+  <g transform="translate(560 330)">
+    <rect x="-90" y="-70" width="180" height="140" rx="4" fill="none" stroke="#7a5c14" stroke-width="2"/>
+    <path d="M-90-30h180M-90 10h180M-90 40h180" stroke="#7a5c14" stroke-width="1" opacity=".6"/>
+    <g font-family="ui-monospace, monospace" font-size="16" fill="#7a5c14" text-anchor="middle" letter-spacing="2">
+      <text y="-46">BIS</text><text y="-4">916</text>
+      <text y="32" font-size="12">22K</text><text y="60" font-size="12">HUID</text>
+    </g>
+  </g>
+
+  <g font-family="ui-monospace, monospace" fill="#6b6153" font-size="15" letter-spacing="3">
+    <text x="96" y="120">DIVISION 05</text>
+    <text x="96" y="150" fill="#191510" font-size="28" letter-spacing="1">JEWELLERY</text>
+    <text x="96" y="530">HALLMARKED · BONDED · INSURED</text>
+  </g>
+  <path d="M96 168h608" stroke="#191510" stroke-width="2"/>
+</svg>

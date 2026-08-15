@@ -1,0 +1,388 @@
+/* Divisions, the catalogue index, filters and the product page. */
+
+/*
+ * The division ledger. Each division is a full-width row with an oversized
+ * serif index numeral, not a card in a grid — seven of anything in a grid reads
+ * as a leftover, and a ledger is the right metaphor for a trading house.
+ */
+.ledger {
+  border-top: 1px solid var(--rule-ink);
+}
+
+.ledger__row {
+  position: relative;
+  display: grid;
+  gap: var(--space-xs) var(--space-l);
+  padding-block: var(--space-l);
+  border-bottom: 1px solid var(--rule);
+  grid-template-columns: minmax(0, 1fr);
+  transition: background-color var(--duration) var(--ease);
+}
+
+.ledger__row::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 420ms var(--ease);
+}
+
+.ledger__row:hover,
+.ledger__row:focus-within {
+  background: color-mix(in oklab, var(--accent-wash) 55%, transparent);
+}
+
+.ledger__row:hover::after,
+.ledger__row:focus-within::after {
+  transform: scaleX(1);
+}
+
+@media (min-width: 52rem) {
+  .ledger__row {
+    grid-template-columns: 5.5rem minmax(0, 1.15fr) minmax(0, 1fr) 8rem;
+    align-items: start;
+  }
+}
+
+.ledger__index {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: var(--step-4);
+  font-variant-numeric: tabular-nums;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+}
+
+.ledger__title {
+  font-size: var(--step-2);
+}
+
+.ledger__title a {
+  text-decoration: none;
+}
+
+.ledger__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.ledger__strapline {
+  margin-top: var(--space-3xs);
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+  max-width: 40ch;
+}
+
+.ledger__categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3xs) var(--space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.04em;
+}
+
+.ledger__categories li {
+  margin: 0;
+}
+
+.ledger__categories li + li::before {
+  content: "\00b7";
+  margin-right: var(--space-2xs);
+  color: var(--rule-strong);
+}
+
+.ledger__meta {
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 52rem) {
+  .ledger__meta {
+    text-align: right;
+  }
+}
+
+/* Division page header ---------------------------------------------------- */
+
+.division-hero {
+  display: grid;
+  gap: var(--space-l);
+  align-items: center;
+  padding-block: var(--space-xl);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 56rem) {
+  .division-hero {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: var(--space-2xl);
+  }
+}
+
+.division-hero__index {
+  display: block;
+  margin-bottom: var(--space-2xs);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.24em;
+}
+
+.division-hero__plate {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--paper-raised);
+  overflow: hidden;
+}
+
+.division-hero__plate img {
+  width: 100%;
+  height: auto;
+}
+
+/* Category blocks --------------------------------------------------------- */
+
+.category-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2xs) var(--space-m);
+  padding-bottom: var(--space-2xs);
+  margin-bottom: var(--space-m);
+  border-bottom: 2px solid var(--ink);
+}
+
+.category-head__title {
+  font-size: var(--step-2);
+}
+
+.category-head__title a {
+  text-decoration: none;
+}
+
+.category-head__count {
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Filter rail ------------------------------------------------------------- */
+
+.filters {
+  position: sticky;
+  top: 5.5rem;
+  padding: var(--space-m);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--paper-raised);
+}
+
+.filters__group + .filters__group {
+  margin-top: var(--space-m);
+  padding-top: var(--space-m);
+  border-top: 1px solid var(--rule);
+}
+
+.filters__legend {
+  display: block;
+  margin-bottom: var(--space-2xs);
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.filters__actions {
+  display: flex;
+  gap: var(--space-2xs);
+  margin-top: var(--space-m);
+}
+
+/* Results header ---------------------------------------------------------- */
+
+.results-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2xs) var(--space-m);
+  padding-bottom: var(--space-2xs);
+  margin-bottom: var(--space-m);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3xs);
+  margin-bottom: var(--space-m);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: var(--paper-raised);
+  color: var(--ink-body);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+
+.chip:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.chip__x {
+  color: var(--ink-faint);
+}
+
+.chip:hover .chip__x {
+  color: var(--rust);
+}
+
+/* Pagination -------------------------------------------------------------- */
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-m);
+  border-top: 1px solid var(--rule);
+}
+
+.pager__link {
+  min-width: 2.5rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  color: var(--ink-body);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  text-align: center;
+  text-decoration: none;
+}
+
+.pager__link:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.pager__link[aria-current="page"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.pager__gap {
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+}
+
+/* Product page ------------------------------------------------------------ */
+
+.product-hero {
+  display: grid;
+  gap: var(--space-l);
+  padding-block: var(--space-l) var(--space-xl);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 62rem) {
+  .product-hero {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: var(--space-2xl);
+  }
+}
+
+.product-hero__sku {
+  display: inline-block;
+  margin-bottom: var(--space-xs);
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.14em;
+}
+
+.product-hero__title {
+  font-size: var(--step-4);
+}
+
+.product-hero__summary {
+  margin-top: var(--space-s);
+  max-width: 52ch;
+  color: var(--ink-body);
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
+/* The quote panel is the only call to action on a product page. */
+.quote-panel {
+  position: sticky;
+  top: 5.5rem;
+  padding: var(--space-m);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-lg);
+  background: var(--paper-raised);
+}
+
+.quote-panel__price {
+  margin-bottom: var(--space-2xs);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 1.15;
+}
+
+.quote-panel__why {
+  margin-bottom: var(--space-m);
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+
+.quote-panel__meta {
+  margin-top: var(--space-m);
+  padding-top: var(--space-m);
+  border-top: 1px solid var(--rule);
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.06em;
+}
+
+.quote-panel__meta a {
+  color: var(--accent);
+}

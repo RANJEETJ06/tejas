@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Spices and seasonings plate">
+  <defs>
+    <pattern id="spice-grid" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M25 0H0v25" fill="none" stroke="#ddd3bf" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#fffdf7"/>
+  <rect width="800" height="600" fill="url(#spice-grid)" opacity=".55"/>
+
+  <!-- A mesh gradation: the same spice at four grind sizes, left to right. -->
+  <g fill="#9a4418">
+    <g opacity=".85">
+      <circle cx="120" cy="300" r="9"/><circle cx="150" cy="330" r="9"/><circle cx="180" cy="270" r="9"/>
+      <circle cx="150" cy="270" r="9"/><circle cx="120" cy="360" r="9"/><circle cx="180" cy="330" r="9"/>
+    </g>
+    <g opacity=".7">
+      <circle cx="270" cy="285" r="6"/><circle cx="292" cy="315" r="6"/><circle cx="314" cy="270" r="6"/>
+      <circle cx="270" cy="330" r="6"/><circle cx="292" cy="270" r="6"/><circle cx="314" cy="330" r="6"/>
+      <circle cx="336" cy="300" r="6"/><circle cx="248" cy="300" r="6"/>
+    </g>
+    <g opacity=".55">
+      <circle cx="420" cy="280" r="3.5"/><circle cx="436" cy="300" r="3.5"/><circle cx="452" cy="272" r="3.5"/>
+      <circle cx="420" cy="320" r="3.5"/><circle cx="436" cy="268" r="3.5"/><circle cx="452" cy="316" r="3.5"/>
+      <circle cx="468" cy="292" r="3.5"/><circle cx="404" cy="300" r="3.5"/><circle cx="468" cy="330" r="3.5"/>
+    </g>
+    <g opacity=".4">
+      <circle cx="570" cy="285" r="2"/><circle cx="580" cy="300" r="2"/><circle cx="590" cy="278" r="2"/>
+      <circle cx="570" cy="315" r="2"/><circle cx="580" cy="272" r="2"/><circle cx="590" cy="312" r="2"/>
+      <circle cx="600" cy="292" r="2"/><circle cx="560" cy="300" r="2"/><circle cx="600" cy="322" r="2"/>
+      <circle cx="610" cy="305" r="2"/><circle cx="612" cy="282" r="2"/><circle cx="556" cy="318" r="2"/>
+    </g>
+  </g>
+
+  <!-- Mesh scale beneath, like a sieve stack label. -->
+  <g stroke="#9a4418" stroke-width="1.5" fill="none">
+    <path d="M100 420h600"/>
+    <path d="M150 412v16M292 412v16M436 412v16M584 412v16"/>
+  </g>
+  <g font-family="ui-monospace, monospace" fill="#6b6153" font-size="13" letter-spacing="2" text-anchor="middle">
+    <text x="150" y="448">WHOLE</text>
+    <text x="292" y="448">CRACKED</text>
+    <text x="436" y="448">40 MESH</text>
+    <text x="584" y="448">80 MESH</text>
+  </g>
+
+  <g font-family="ui-monospace, monospace" fill="#6b6153" font-size="15" letter-spacing="3">
+    <text x="96" y="120">DIVISION 02</text>
+    <text x="96" y="150" fill="#191510" font-size="28" letter-spacing="1">SPICES &amp; SEASONINGS</text>
+    <text x="96" y="520">STEAM STERILISED · ASTA GRADED</text>
+  </g>
+  <path d="M96 168h608" stroke="#191510" stroke-width="2"/>
+</svg>

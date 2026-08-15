@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Electronics and electrical plate">
+  <defs>
+    <pattern id="elc-grid" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M25 0H0v25" fill="none" stroke="#ddd3bf" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#fffdf7"/>
+  <rect width="800" height="600" fill="url(#elc-grid)" opacity=".55"/>
+
+  <!-- Traces routed at 45°, the way a board actually is. -->
+  <g stroke="#3d3a76" fill="none" stroke-width="2" stroke-linecap="square">
+    <path d="M110 250h90l40 40h120l40-40h100"/>
+    <path d="M110 320h60l40 40h180l40-40h80"/>
+    <path d="M110 390h140l40-40h90l40 40h90"/>
+    <path d="M500 250v180M560 290v100"/>
+  </g>
+  <g fill="#3d3a76">
+    <circle cx="200" cy="250" r="5"/><circle cx="360" cy="290" r="5"/>
+    <circle cx="250" cy="390" r="5"/><circle cx="500" cy="430" r="5"/>
+    <circle cx="560" cy="390" r="5"/><circle cx="420" cy="250" r="5"/>
+  </g>
+  <g fill="none" stroke="#3d3a76" stroke-width="2">
+    <rect x="290" y="300" width="120" height="80" rx="4"/>
+    <path d="M310 300v-16M340 300v-16M370 300v-16M310 380v16M340 380v16M370 380v16"/>
+  </g>
+
+  <!-- Conformity marks, which are the part that decides entry. -->
+  <g font-family="ui-monospace, monospace" font-size="14" fill="#3d3a76" letter-spacing="2">
+    <rect x="600" y="250" width="90" height="34" rx="3" fill="none" stroke="#3d3a76" stroke-width="1.5"/>
+    <text x="645" y="272" text-anchor="middle">CE</text>
+    <rect x="600" y="296" width="90" height="34" rx="3" fill="none" stroke="#3d3a76" stroke-width="1.5"/>
+    <text x="645" y="318" text-anchor="middle">UKCA</text>
+    <rect x="600" y="342" width="90" height="34" rx="3" fill="none" stroke="#3d3a76" stroke-width="1.5"/>
+    <text x="645" y="364" text-anchor="middle">RoHS</text>
+  </g>
+
+  <g font-family="ui-monospace, monospace" fill="#6b6153" font-size="15" letter-spacing="3">
+    <text x="96" y="120">DIVISION 07</text>
+    <text x="96" y="150" fill="#191510" font-size="28" letter-spacing="1">ELECTRONICS &amp; ELECTRICAL</text>
+    <text x="96" y="500">CERTIFIED TO THE DESTINATION MARK</text>
+  </g>
+  <path d="M96 168h608" stroke="#191510" stroke-width="2"/>
+</svg>

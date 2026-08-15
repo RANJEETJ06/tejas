@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Home essentials plate">
+  <defs>
+    <pattern id="home-grid" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M25 0H0v25" fill="none" stroke="#ddd3bf" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#fffdf7"/>
+  <rect width="800" height="600" fill="url(#home-grid)" opacity=".55"/>
+
+  <!-- A triply base in section: steel, aluminium, steel. -->
+  <g stroke="#8a4a20" fill="none" stroke-width="2">
+    <path d="M140 280h220v110a34 34 0 0 1-34 34H174a34 34 0 0 1-34-34z"/>
+    <path d="M360 300h96a18 18 0 0 1 0 36h-96"/>
+    <path d="M140 396h220" stroke-width="6" opacity=".35"/>
+    <path d="M140 406h220" stroke-width="3" opacity=".7"/>
+  </g>
+  <g font-family="ui-monospace, monospace" font-size="12" fill="#8a4a20" letter-spacing="1">
+    <text x="140" y="446">304 / AL / 430 — 3.0 mm TRIPLY</text>
+  </g>
+
+  <!-- Nested vessels in plan: the stacking a carton is built around. -->
+  <g fill="none" stroke="#8a4a20" stroke-width="1.75" opacity=".8">
+    <circle cx="580" cy="330" r="110"/>
+    <circle cx="580" cy="330" r="86"/>
+    <circle cx="580" cy="330" r="62"/>
+    <circle cx="580" cy="330" r="38"/>
+    <circle cx="580" cy="330" r="16"/>
+  </g>
+
+  <g font-family="ui-monospace, monospace" fill="#6b6153" font-size="15" letter-spacing="3">
+    <text x="96" y="120">DIVISION 06</text>
+    <text x="96" y="150" fill="#191510" font-size="28" letter-spacing="1">HOME ESSENTIALS</text>
+    <text x="96" y="520">FOOD-CONTACT TESTED · EU 10/2011</text>
+  </g>
+  <path d="M96 168h608" stroke="#191510" stroke-width="2"/>
+</svg>

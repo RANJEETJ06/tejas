@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Agro and fresh produce plate">
+  <defs>
+    <pattern id="agro-grid" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M25 0H0v25" fill="none" stroke="#ddd3bf" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#fffdf7"/>
+  <rect width="800" height="600" fill="url(#agro-grid)" opacity=".55"/>
+
+  <!-- Stacked crates, in plan and elevation, as a pack-house would draw them. -->
+  <g fill="none" stroke="#2f6134" stroke-width="2">
+    <rect x="96" y="330" width="180" height="120"/>
+    <rect x="126" y="300" width="180" height="120"/>
+    <rect x="156" y="270" width="180" height="120"/>
+    <path d="M156 300h180M156 330h180M156 360h180"/>
+  </g>
+
+  <!-- Grading arcs: the calibration a fruit is sorted against. -->
+  <g fill="none" stroke="#2f6134" stroke-width="1.5" opacity=".75">
+    <circle cx="560" cy="230" r="38"/>
+    <circle cx="560" cy="230" r="62"/>
+    <circle cx="560" cy="230" r="86"/>
+    <circle cx="560" cy="230" r="110"/>
+  </g>
+  <circle cx="560" cy="230" r="16" fill="#2f6134"/>
+
+  <path d="M470 430c60-8 108-42 130-92 8 62-38 116-100 122-14 1-24-12-30-30z" fill="#2f6134" opacity=".18"/>
+  <path d="M470 430c60-8 108-42 130-92" fill="none" stroke="#2f6134" stroke-width="2"/>
+
+  <g font-family="ui-monospace, monospace" fill="#6b6153" font-size="15" letter-spacing="3">
+    <text x="96" y="120">DIVISION 01</text>
+    <text x="96" y="150" fill="#191510" font-size="28" letter-spacing="1">AGRO &amp; FRESH PRODUCE</text>
+    <text x="96" y="510">PRE-COOLED · GRADED · REEFER</text>
+  </g>
+  <path d="M96 168h608" stroke="#191510" stroke-width="2"/>
+</svg>

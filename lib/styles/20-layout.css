@@ -1,0 +1,199 @@
+/* Page scaffolding: the shell, the rules between sections, and the grids. */
+
+.shell {
+  width: 100%;
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.shell--wide {
+  max-width: var(--shell-wide);
+}
+
+.shell--narrow {
+  max-width: 54rem;
+}
+
+/*
+ * A section is separated by a full-bleed hairline rather than by whitespace
+ * alone. The rule is the design's through-line — it is what makes a long page
+ * read as one document instead of a stack of cards.
+ */
+.section {
+  padding-block: var(--space-2xl);
+  border-top: 1px solid var(--rule);
+}
+
+.section--flush {
+  border-top: 0;
+}
+
+.section--sunk {
+  background: linear-gradient(to bottom, var(--paper-sunk), transparent 70%);
+}
+
+.section--tight {
+  padding-block: var(--space-xl);
+}
+
+/* Section headers -------------------------------------------------------- */
+
+.section-head {
+  display: grid;
+  gap: var(--space-s);
+  margin-bottom: var(--space-xl);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 56rem) {
+  .section-head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    align-items: end;
+    gap: var(--space-l);
+  }
+}
+
+.section-head__aside {
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+  max-width: 34ch;
+}
+
+/*
+ * The mono micro-label. Used above almost every heading on the site, and the
+ * single most identifying element of the design.
+ */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin-bottom: var(--space-xs);
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.eyebrow::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.eyebrow--plain::after {
+  display: none;
+}
+
+.eyebrow__index {
+  color: var(--accent);
+}
+
+/* Grids ------------------------------------------------------------------ */
+
+.grid {
+  display: grid;
+  gap: var(--space-m);
+}
+
+.grid--2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+.grid--3 {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+}
+
+.grid--4 {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+}
+
+/* A wide column beside a narrow rail — the catalogue and product layouts. */
+.split {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+@media (min-width: 62rem) {
+  .split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+  }
+
+  .split--rail-first {
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  }
+}
+
+.stack > * + * {
+  margin-top: var(--space-s);
+}
+
+.stack--loose > * + * {
+  margin-top: var(--space-l);
+}
+
+.prose {
+  max-width: var(--measure);
+  font-size: var(--step-0);
+}
+
+.prose--lead {
+  color: var(--ink);
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
+/*
+ * One page-load reveal, staggered by position. Cheap because it is CSS only
+ * and runs once — the alternative, a scroll observer, would mean shipping
+ * JavaScript to pages that otherwise ship none.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    animation: reveal 700ms var(--ease) both;
+  }
+
+  .reveal-group > * {
+    animation: reveal 620ms var(--ease) both;
+  }
+
+  .reveal-group > *:nth-child(1) {
+    animation-delay: 40ms;
+  }
+  .reveal-group > *:nth-child(2) {
+    animation-delay: 100ms;
+  }
+  .reveal-group > *:nth-child(3) {
+    animation-delay: 160ms;
+  }
+  .reveal-group > *:nth-child(4) {
+    animation-delay: 220ms;
+  }
+  .reveal-group > *:nth-child(5) {
+    animation-delay: 280ms;
+  }
+  .reveal-group > *:nth-child(6) {
+    animation-delay: 340ms;
+  }
+  .reveal-group > *:nth-child(7) {
+    animation-delay: 400ms;
+  }
+  .reveal-group > *:nth-child(n + 8) {
+    animation-delay: 460ms;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

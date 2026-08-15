@@ -1,0 +1,407 @@
+/* Form controls, the quote builder island, and the header quote badge. */
+
+.field {
+  display: block;
+  margin-bottom: var(--space-m);
+}
+
+.field__label {
+  display: block;
+  margin-bottom: var(--space-3xs);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.field__hint {
+  display: block;
+  margin-top: var(--space-3xs);
+  color: var(--ink-faint);
+  font-size: var(--step--1);
+}
+
+.field__error {
+  display: block;
+  margin-top: var(--space-3xs);
+  color: var(--danger);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.04em;
+}
+
+.field__required {
+  color: var(--rust);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  transition: border-color var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+}
+
+.input:hover,
+.select:hover,
+.textarea:hover {
+  border-color: var(--ink-faint);
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: var(--marine);
+  box-shadow: 0 0 0 3px var(--marine-wash);
+  outline: none;
+}
+
+.input[aria-invalid="true"],
+.textarea[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.select {
+  /* The arrow is a data URI, so no image request and nothing for CSP to block. */
+  appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%236b6153' stroke-width='1.5' d='M1 1.5 6 6.5l5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.8rem center;
+}
+
+/* Search input with a mono voice, used in the catalogue filter rail. */
+.search {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+}
+
+.field-row {
+  display: grid;
+  gap: var(--space-m);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 40rem) {
+  .field-row--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Checkbox / radio lists in the filter rail ------------------------------- */
+
+.check-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--step--1);
+}
+
+.check-list li {
+  margin: 0;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding-block: 0.28rem;
+  cursor: pointer;
+}
+
+.check input {
+  flex: none;
+  accent-color: var(--marine);
+}
+
+.check span {
+  color: var(--ink-body);
+}
+
+.check:hover span {
+  color: var(--ink);
+}
+
+/* Fieldsets carry no browser chrome here; the legend does the work. */
+.bare-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Header quote badge (island) -------------------------------------------- */
+
+.quote-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color var(--duration) var(--ease);
+}
+
+.quote-badge:hover {
+  background: var(--marine);
+  border-color: var(--marine);
+  color: #fff;
+}
+
+.quote-badge__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4em;
+  padding: 0 0.3em;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.quote-badge__count[data-empty="true"] {
+  display: none;
+}
+
+/* Add-to-quote button (island) ------------------------------------------- */
+
+.add-quote[data-in-list="true"] {
+  border-color: var(--marine);
+  background: var(--marine-wash);
+  color: var(--marine-deep);
+}
+
+.add-quote[data-in-list="true"]:hover {
+  border-color: var(--danger);
+  background: var(--paper-raised);
+  color: var(--danger);
+}
+
+/* Quote builder (island) -------------------------------------------------- */
+
+.builder {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--paper-raised);
+}
+
+.builder__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2xs);
+  padding: var(--space-s) var(--space-m);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.builder__line {
+  display: grid;
+  gap: var(--space-2xs) var(--space-s);
+  padding: var(--space-s) var(--space-m);
+  border-bottom: 1px solid var(--rule);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+
+@media (min-width: 44rem) {
+  .builder__line {
+    grid-template-columns: minmax(0, 1fr) 11rem 2.5rem;
+  }
+}
+
+.builder__line:last-child {
+  border-bottom: 0;
+}
+
+.builder__sku {
+  display: block;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
+}
+
+.builder__name {
+  display: block;
+  color: var(--ink);
+  font-size: var(--step-0);
+}
+
+.builder__qty {
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+}
+
+.builder__remove {
+  justify-self: start;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  cursor: pointer;
+  transition: color var(--duration) var(--ease), border-color var(--duration) var(--ease);
+}
+
+.builder__remove:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+@media (min-width: 44rem) {
+  .builder__remove {
+    justify-self: end;
+  }
+}
+
+.builder__empty {
+  padding: var(--space-l) var(--space-m);
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+  text-align: center;
+}
+
+.builder__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  padding: var(--space-s) var(--space-m);
+  border-top: 1px solid var(--rule);
+}
+
+/* Submission feedback ----------------------------------------------------- */
+
+.alert {
+  margin-bottom: var(--space-l);
+  padding: var(--space-m);
+  border: 1px solid var(--rule-strong);
+  border-left: 3px solid var(--danger);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  font-size: var(--step--1);
+}
+
+.alert__title {
+  margin-bottom: var(--space-3xs);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.alert--ok {
+  border-left-color: var(--ok);
+}
+
+/* Mobile navigation drawer (island) -------------------------------------- */
+
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.nav-toggle:hover {
+  border-color: var(--ink);
+}
+
+@media (min-width: 64rem) {
+  .nav-toggle {
+    display: none;
+  }
+}
+
+/*
+ * The drawer hangs off the masthead, not off the toggle. An island must render
+ * one root element, so the toggle and the drawer share a wrapper — and the
+ * drawer is taken out of flow so that wrapper does not constrain it to the
+ * width of a button.
+ */
+.mobile-nav {
+  display: contents;
+}
+
+.drawer {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  z-index: 40;
+  padding-inline: var(--gutter);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper-raised);
+  box-shadow: var(--lift);
+}
+
+.drawer[hidden] {
+  display: none;
+}
+
+.drawer__list {
+  margin: 0;
+  padding: var(--space-2xs) 0 var(--space-m);
+  list-style: none;
+}
+
+.drawer__list li {
+  margin: 0;
+}
+
+.drawer__link {
+  display: block;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.drawer__link:hover {
+  color: var(--marine);
+}
