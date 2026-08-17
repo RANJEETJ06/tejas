@@ -4,6 +4,10 @@ node_modules/
 # Build output. `stoneware build` writes here; deleting it is always safe.
 .stoneware/
 
+# Client chunks copied here by `stoneware build --target vercel`, so Vercel
+# ships them. Build output, not source - rewritten on every build.
+public/_stoneware/
+
 # Secrets. Bun loads .env files natively, so they never reach the repo.
 # .env.example is the tracked template and must stay tracked.
 .env
