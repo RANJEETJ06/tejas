@@ -1,5 +1,5 @@
 import { notFound, seo, type PageProps } from "stoneware";
-import { getCategory } from "../../../lib/catalog/index.ts";
+import { DIVISIONS, getCategory } from "../../../lib/catalog/index.ts";
 import {
   breadcrumbJsonLd,
   divisionSocialImage,
@@ -15,6 +15,22 @@ import {
   ProductCard,
   SpecTable,
 } from "../../../lib/ui/pieces.tsx";
+
+/**
+ * Every division/category pair, for `stoneware export`.
+ *
+ * Both segments have to be filled in together — the exporter substitutes the
+ * whole params object into the pattern in one pass, so a category cannot be
+ * enumerated without the division it belongs to.
+ */
+export function staticPaths() {
+  return DIVISIONS.flatMap((division) =>
+    division.categories.map((category) => ({
+      division: division.slug,
+      category: category.slug,
+    })),
+  );
+}
 
 export function head({ params }: PageProps) {
   const found = getCategory(params.division ?? "", params.category ?? "");

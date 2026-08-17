@@ -50,7 +50,9 @@ Open the right division file and add to a category's `products` array:
 ```
 
 That is the whole change. The product now appears in its category and division pages, in
-`/products` search and filters, in the sitemap, and as an addable quote line.
+`/products` search and filters, in the sitemap, as an addable quote line, and — because
+`routes/products/[sku].tsx` derives its `staticPaths()` from `allProducts()` — as its own
+page in a static export.
 
 ### SKU convention
 
@@ -93,7 +95,9 @@ filter. Keep it kebab-case and stable — changing it breaks inbound links.
    ```
 
    This cannot be an inline style — the CSP blocks style attributes. See CLAUDE.md §1.
-4. Add an 800×600 SVG plate at `public/img/divisions/<name>.svg` and point `image` at it.
+4. Nothing to do for static export — `staticPaths()` in both division routes reads
+   `DIVISIONS`, so the new division and its categories are prerendered automatically.
+5. Add an 800×600 SVG plate at `public/img/divisions/<name>.svg` and point `image` at it.
    The plates follow a house pattern: hairline grid, one technical motif drawn from what
    the division actually does, division number and name in mono, a 2 px rule under the
    title.

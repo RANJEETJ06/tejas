@@ -1,5 +1,5 @@
 import { notFound, seo, type PageProps } from "stoneware";
-import { getEntry, relatedTo } from "../../lib/catalog/index.ts";
+import { allProducts, getEntry, relatedTo } from "../../lib/catalog/index.ts";
 import { MODE_LABEL } from "../../lib/catalog/types.ts";
 import {
   breadcrumbJsonLd,
@@ -12,6 +12,18 @@ import { SITE, siteURL } from "../../lib/site.ts";
 import { Layout } from "../../lib/ui/Layout.tsx";
 import { Breadcrumbs, CallToAction, Eyebrow, ProductCard, SpecTable } from "../../lib/ui/pieces.tsx";
 import AddToQuote from "../../islands/AddToQuote.tsx";
+
+/**
+ * One page per SKU, for `stoneware export`.
+ *
+ * Uppercase, matching the SKUs the rest of the site links to. `getEntry` is
+ * case-insensitive so a lowercased URL still resolves when a server is running,
+ * but a static export writes literal files — so the case here has to be the
+ * case the links use.
+ */
+export function staticPaths() {
+  return allProducts().map(({ product }) => ({ sku: product.sku }));
+}
 
 export function head({ params }: PageProps) {
   const entry = getEntry(params.sku ?? "");

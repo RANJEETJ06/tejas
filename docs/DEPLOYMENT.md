@@ -80,21 +80,56 @@ it with is covered by the privacy statement the contact and quote pages make —
 these details to answer your enquiry and nothing else."* That statement is currently true.
 Keep it true.
 
+## Vercel
+
+```sh
+bun run build:vercel     # stoneware build --target vercel
+```
+
+This emits Vercel's Bun-preset entrypoint **and copies the built client chunks into
+`public/_stoneware/`**. That copy is not cosmetic: a platform that builds a function by
+tracing imports does not carry `.stoneware/static/` along with it, so without the copy the
+pages render but arrive unstyled and the islands 404. `public/_stoneware/x.js` is served at
+`/_stoneware/x.js`, which is exactly the URL the markup already points at.
+
+The directory is emptied before each copy — chunk filenames carry content hashes, so stale
+ones would otherwise accumulate — and it is gitignored as build output. Assets that fall
+through to `public/` keep their immutable cache headers because they are still hashed.
+
 ## Static export
 
 ```sh
 bun run export
 ```
 
-Prerenders every page to HTML. Two caveats specific to this site:
+**This site cannot be fully deployed as static files.** The export writes 185 pages —
+home, all 7 divisions, all 42 categories, all 126 products, and the content pages — but
+`/quote` is skipped because it renders a CSRF token, and `/quote/submit` is skipped because
+it is a server action.
 
-- **`/quote` stops working.** Static hosting cannot run the POST handler. If you export,
-  replace the form with a `mailto:` link or point it at a hosted form service.
+Since every page's call to action links to `/quote`, the exporter reports 183 dangling
+links. That is the diagnostic working correctly, not a bug to route around: the one thing
+this site exists to do requires a server. **Deploy it as a Bun server.**
+
+The export remains useful for previewing content, and for a CDN mirror if you also host the
+form elsewhere. If you go that route, repoint the CTA in `lib/ui/pieces.tsx` at a hosted
+form service or a `mailto:` link — then the export is clean.
+
+```sh
+bunx stoneware export --strict    # exit 1 on any skipped route or dangling link
+```
+
+Do not put `--strict` in CI for this project as it stands; it will always fail on `/quote`.
+It is the right flag once the CTA points somewhere exportable.
+
+Two further notes:
+
 - **The CSP becomes a `<meta>` tag.** A directory of static files carries no response
-  headers, so the framework embeds the policy instead. `frame-ancestors`, `report-uri` and
-  `sandbox` are ignored in meta form and are dropped — configure them on the host.
-
-The catalogue, divisions, markets and content pages export cleanly.
+  headers, so the framework embeds the policy and writes a `_headers` file (Netlify and
+  Cloudflare Pages read it). `frame-ancestors`, `report-uri` and `sandbox` are ignored in
+  meta form and are dropped — configure them on the host.
+- **Dynamic routes need `staticPaths()`.** All three of this site's dynamic routes export
+  one, derived from the catalogue, so adding a product exports its page automatically.
 
 ## Health check
 

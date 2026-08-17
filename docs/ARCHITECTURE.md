@@ -109,6 +109,22 @@ Inherited from the framework, unmodified:
 The policy has no `unsafe-inline` for styles, which blocks style **attributes** as well as
 `<style>` blocks. See CLAUDE.md §1 for how dynamic styling is handled instead.
 
+To allow a third party — analytics, a payment widget — extend the policy rather than
+replacing it:
+
+```ts
+// stoneware.config.ts
+csp: {
+  scriptSrc: ["https://plausible.io"],
+  connectSrc: ["https://plausible.io"],
+}
+```
+
+Each list is added to the default, so `object-src 'none'`, `base-uri 'self'` and
+`frame-ancestors 'none'` survive. Passing a string replaces the whole policy, which is how
+a directive goes missing. Sources containing a semicolon, comma or whitespace are rejected
+at config load rather than silently truncating the policy.
+
 ## Verifying a change
 
 ```sh

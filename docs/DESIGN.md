@@ -100,6 +100,16 @@ lib/styles/70-pages.css        hero, markets, timeline, steps, contact, CTA, err
 Keep everything in `lib/styles/`. A stylesheet in `islands/` sorts *before* `lib/` and
 silently reorders the cascade.
 
+Development keeps the bundle readable with source-file comments; production minifies and
+content-hashes it, which is what makes a year-long cache header safe.
+
+### Runtime values
+
+Nothing here needs one — every style in this site is a static class. If that changes, the
+tool is an island: the client renderer applies `style={{ … }}` through the CSSOM, which CSP
+does not govern. It does **not** work in `routes/`, where the server would emit an
+attribute the browser discards. See CLAUDE.md §1.
+
 ## Naming
 
 Loose BEM: `.block`, `.block__element`, `.block--modifier`. There are no CSS Modules — the

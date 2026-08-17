@@ -8,15 +8,32 @@ Guidance for Claude Code (and anyone else) working in this repository.
 126 product lines. Buyers browse specifications, build a request, and send it; there is no
 pricing, no cart, no checkout and no user account anywhere in the product.
 
-Built on [Stoneware](https://github.com/stoneware-dev/stoneware-core) 0.1.6 — a Bun-native,
-server-first framework where HTML is the default and JavaScript is opt-in.
+Built on [Stoneware](https://github.com/stoneware-dev/stoneware-core) **0.1.7** — a
+Bun-native, server-first framework where HTML is the default and JavaScript is opt-in.
 
 ```sh
 bun install
 bun run dev        # dev server with hot reload, port 3000 (falls through if busy)
 bun run check      # typecheck + production build — run this before saying you are done
 bun run routes     # print the route table in match order
+bun run export     # prerender; reports skipped routes and dangling links
 ```
+
+### If you see an error naming a component
+
+0.1.7 attributes render errors to the component that caused them:
+
+```
+Cannot render a plain object with keys: id, title, price
+  in <span>
+  in <Price>
+  in <ProductCard>
+  in <Home>
+```
+
+Read the innermost frame. It means something interpolated an object where a string belonged
+— `{data}` instead of `{data.name}`. The renderer also describes Dates ("suggest
+formatting"), Maps and Sets, and names class instances.
 
 ## The one rule that shapes everything
 
@@ -74,16 +91,22 @@ docs/            longer-form notes; start with docs/ARCHITECTURE.md
 
 These are the things that will bite you. Each one is load-bearing.
 
-### 1. Inline `style` attributes do not work
+### 1. Inline `style` attributes do not work in `routes/`
 
 The default CSP is `style-src 'self'` with no `unsafe-inline`, which blocks style
-**attributes**, not just `<style>` blocks. Anything dynamic must be class- or
-attribute-driven.
+**attributes**, not just `<style>` blocks. Anything dynamic in a server-rendered page must
+be class- or attribute-driven.
 
 Per-division accent colours come from `[data-division="..."]` blocks at the bottom of
 `lib/styles/00-tokens.css`. Set `data-division` on a wrapper and the subtree inherits the
-accent. If an island genuinely needs a runtime value in CSS, drive a custom property
-through the CSSOM (`el.style.setProperty`) — CSP does not govern that.
+accent.
+
+The exception is **islands**: the client renderer applies `style={{ … }}` through the CSSOM
+(`element.style.setProperty`), which CSP does not govern at all, so a runtime value works
+there. Numeric values get `px` unless the property is unitless. The server renderer warns
+if it sees a style prop, because on that side it would emit an attribute the browser
+ignores. Nothing in this repository needs one — all styling is static classes — but that is
+the rule if it ever does.
 
 ### 2. An island must render exactly one root element
 
@@ -136,6 +159,12 @@ over the hidden `lines` JSON. Do not move quantity into the reactive payload.
   no further change. See `docs/CONTENT-MODEL.md`.
 - **Every page exports `head()`** and calls the framework's `seo()`. Pass `canonical` built
   from `siteURL()`, and structured data through `jsonLd`. See `lib/seo.ts`.
+- **Every dynamic route exports `staticPaths()`**, deriving its list from the catalogue.
+  Without it `stoneware export` skips the route and every link into it dangles. All three
+  (`[division]`, `[category]`, `[sku]`) have one; a new dynamic route needs one too.
+- **Extend the CSP, never retype it.** `stoneware.config.ts` takes an object
+  (`csp: { scriptSrc: [...] }`) that adds to the defaults. Passing a string replaces the
+  whole policy, and a policy retyped by hand is a policy with a directive missing.
 - **Never invent a price.** Product structured data deliberately omits `offers` — an offer
   without a price is invalid, and claiming one would misrepresent the business.
 - **Filtered catalogue views are `noindex`** and disallowed in `robots.txt`; they are slices

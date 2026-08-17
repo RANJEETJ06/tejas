@@ -7,13 +7,14 @@
     "build": "stoneware build",
     "start": "stoneware start",
     "export": "stoneware export",
+    "build:vercel": "stoneware build --target vercel",
     "routes": "stoneware routes",
     "doctor": "stoneware doctor",
     "typecheck": "tsc --noEmit",
     "check": "bun run typecheck && bun run build"
   },
   "dependencies": {
-    "stoneware": "^0.1.6"
+    "stoneware": "^0.1.7"
   },
   "devDependencies": {
     "@types/bun": "^1.3.0",

@@ -8,6 +8,9 @@ node_modules/
 # ships them. Build output, not source - rewritten on every build.
 public/_stoneware/
 
+# Prerendered output from `stoneware export`.
+dist/
+
 # Secrets. Bun loads .env files natively, so they never reach the repo.
 # .env.example is the tracked template and must stay tracked.
 .env

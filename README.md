@@ -8,9 +8,9 @@ specifications, collect the lines they want costed, and send them as one enquiry
 price depends on volume, port, packing, incoterm and — for metals and crops — the rate on
 the day, so publishing a number would be wrong for most buyers and misleading for the rest.
 
-Built with [Stoneware](https://github.com/stoneware-dev/stoneware-core), a Bun-native,
-server-first framework. Most pages ship **zero bytes of JavaScript**; the whole site's
-client code is five islands totalling about 3.5 kB uncompressed.
+Built with [Stoneware](https://github.com/stoneware-dev/stoneware-core) **0.1.7**, a
+Bun-native, server-first framework. Most pages ship **zero bytes of JavaScript**; the whole
+site's client code is five islands totalling about 3.5 kB uncompressed.
 
 ## Running it
 
@@ -24,7 +24,8 @@ bun run dev
 | `bun run dev` | Dev server with hot reload |
 | `bun run build` | Production build — server bundle, island chunks, hashed stylesheet |
 | `bun run start` | Run the production bundle |
-| `bun run export` | Prerender to static HTML (see the caveat below) |
+| `bun run build:vercel` | Build plus Vercel's entrypoint, copying chunks to `public/_stoneware/` |
+| `bun run export` | Prerender 185 pages to static HTML (see the caveat below) |
 | `bun run typecheck` | `tsc --noEmit` |
 | `bun run check` | Typecheck, then build |
 | `bun run routes` | Print the route table in match order |
@@ -80,6 +81,10 @@ docs/       Longer-form notes — start with docs/ARCHITECTURE.md.
 - **Enquiries are written to a JSONL file.** That is deliberate for a desk that answers by
   email, but it does not survive an ephemeral filesystem. Swap `lib/quote/store.ts` for a
   database or an SMTP send before deploying somewhere without a persistent disk.
+- **This site needs a server; it is not a static site.** `bun run export` writes 185 pages,
+  but skips `/quote` (it renders a CSRF token) and `/quote/submit` (a server action) — and
+  every page links to `/quote`. Deploy it as a Bun server. See
+  [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 - **All content is fictional.** The company, addresses, phone number and email are invented
   for this build. Replace `lib/site.ts` before this goes anywhere public.
 

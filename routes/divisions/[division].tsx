@@ -1,5 +1,5 @@
 import { Image, notFound, seo, type PageProps } from "stoneware";
-import { getDivision, productsInDivision } from "../../lib/catalog/index.ts";
+import { DIVISIONS, getDivision, productsInDivision } from "../../lib/catalog/index.ts";
 import {
   breadcrumbJsonLd,
   divisionJsonLd,
@@ -10,6 +10,18 @@ import {
 import { SITE, siteURL } from "../../lib/site.ts";
 import { Layout } from "../../lib/ui/Layout.tsx";
 import { Breadcrumbs, CallToAction, Eyebrow, ProductCard } from "../../lib/ui/pieces.tsx";
+
+/**
+ * Which pages `stoneware export` should prerender for this pattern.
+ *
+ * A `[division]` route cannot be enumerated on its own, so without this the
+ * exporter skips it and every link to a division 404s on a static host. The
+ * list comes from the catalogue, so a new division is exported the moment it is
+ * added — there is nothing here to keep in step by hand.
+ */
+export function staticPaths() {
+  return DIVISIONS.map((division) => ({ division: division.slug }));
+}
 
 export function head({ params }: PageProps) {
   const division = getDivision(params.division ?? "");
